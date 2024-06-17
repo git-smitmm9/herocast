@@ -1,6 +1,6 @@
 import NewPostEntry from "../../src/common/components/NewPostEntry";
 import { classNames } from "../../src/common/helpers/css";
-import { useNewPostStore } from "../../src/stores/useNewPostStore";
+import { useDraftStore } from "../../src/stores/useDraftStore";
 import React, { useEffect, useState } from "react";
 import { PlusCircleIcon, TrashIcon } from "@heroicons/react/24/outline";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -13,8 +13,8 @@ import { CastWithInteractions } from "@neynar/nodejs-sdk/build/neynar-api/v2";
 
 export default function NewPost() {
   const { addNewPostDraft, removePostDraft, removeAllPostDrafts } =
-    useNewPostStore();
-  const { drafts } = useNewPostStore();
+    useDraftStore();
+  const { drafts } = useDraftStore();
   const [parentCasts, setParentCasts] = useState<CastWithInteractions[]>([]);
   const { accounts, selectedAccountIdx } = useAccountStore();
   const selectedAccount = accounts[selectedAccountIdx];
